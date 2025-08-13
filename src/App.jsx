@@ -1,3 +1,4 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
 import './App.css'
 import Signin from './pages/Signin'
 import Signup from './pages/Signup'
@@ -5,8 +6,11 @@ import Signup from './pages/Signup'
 function App() {
   return (
     <>
-      <Signup />
-      {/* <Signin /> */}
+      <Routes>
+        <Route path='/' element={<Navigate to='signin' />} />
+        <Route path='/signin' element={<Signin />} />
+        <Route path='/signup' element={<Signup />} />
+      </Routes>
     </>
   )
 }

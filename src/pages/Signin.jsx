@@ -17,7 +17,7 @@ function Signin() {
                         <button
                             onClick={() => setWithPhone(false)}
                             className={`btn py-2 text-sm text-secondary-400 hover:text-secondary-900 
-                            ${!withPhone ? '!text-primary-800  border-primary-800' : ''}
+                            ${!withPhone ? '!text-primary-800 border-b-2 border-primary-800' : ''}
                             `}
                         >
                             Email
@@ -25,7 +25,7 @@ function Signin() {
                         <button
                             onClick={() => setWithPhone(true)}
                             className={`btn py-2 text-sm text-secondary-400 hover:text-secondary-900
-                            ${withPhone ? '!text-primary-800  border-primary-800' : ''}`}
+                            ${withPhone ? '!text-primary-800 border-b-2 border-primary-800' : ''}`}
                         >
                             Phone
                         </button>
