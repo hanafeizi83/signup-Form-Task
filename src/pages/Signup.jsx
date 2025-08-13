@@ -9,6 +9,7 @@ import Button from '../ui/Button';
 import SelectCountry from '../ui/SelectCountry'
 import { Link } from 'react-router-dom';
 import Select from '../ui/Select';
+import video from '../../public/vidoe/gif.mp4'
 
 
 const initialValues = {
@@ -53,8 +54,8 @@ function Signup() {
         }
     });
     return (
-        <div className='grid grid-cols-[1fr_30rem]'>
-            <div className='container'>
+        <div className='grid lg:grid-cols-[1fr_35rem] grid-cols-[1fr] mx-auto max-w-md lg:max-w-screen-xl'>
+            <div className='container flex flex-col items-center justify-center'>
                 <h1 className='font-bold text-secondary-900 text-4xl text-center'>Sign Up</h1>
                 <p className='text-secondary-900 font-bold text-sm text-center mb-4'>Welcome to the Fortuna Markets</p>
                 <form className='grid grid-cols-12 gap-8 gap-y-4' onSubmit={formik.handleSubmit}>
@@ -63,23 +64,23 @@ function Signup() {
                         formik={formik}
                         name='firstName'
                         placeholder='First Name'
-                        containerClassName='col-span-6'
+                        containerClassName='lg:col-span-6 col-span-12'
                     />
                     <Input
                         label='Last Name'
                         formik={formik}
                         name='lastName'
                         placeholder='Last Name'
-                        containerClassName='col-span-6'
+                        containerClassName='lg:col-span-6 col-span-12'
                     />
                     <Input
                         label='Email'
                         formik={formik}
                         name='email'
                         placeholder='Email'
-                        containerClassName='col-span-6'
+                        containerClassName='lg:col-span-6 col-span-12'
                     />
-                    <div className='col-span-6'>
+                    <div className='lg:col-span-6 col-span-12'>
                         <label htmlFor='countryName' className='label'>Country</label>
                         <SelectCountry
                             formik={formik}
@@ -137,13 +138,23 @@ function Signup() {
                     />
                     <Button className='col-span-12'>Sign Up</Button>
                     <p className='text-secondary-500 text-sm col-span-12'>* Restricted Regions: Fortuna Markets Limited does not provide services for the residents of certain countries, such as the USA, UAE, Turkey, Israel, North Korea.</p>
-                    <p className='text-secondary-500 text-sm text-center space-x-2 col-span-12'>
+                    <p className='text-secondary-500 text-sm text-center space-x-2 col-span-12 mb-2'>
                         Already have an account?
                         <Link to='/signin' className='text-secondary-800 font-bold hover:underline'>Sign in</Link>
                     </p>
                 </form>
             </div>
-
+            <video
+                muted
+                loop
+                preload="auto"
+                autoPlay
+                playsInline
+                // src={'vidoe/blogger.png'}
+                className='lg:flex hidden'
+            >
+                <source src={video} type="video/mp4"/>
+            </video>
         </div>
     )
 }
