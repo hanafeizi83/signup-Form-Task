@@ -32,7 +32,9 @@
   --color-red-300: rgb(252, 165, 165);
   --text-md: 1rem;
   --animate-fade: fade .8s ease-in-out;
-  --animate-movement: fade .8s ease-in-out;
+  --animate-movementPhone: movementPhone .8s ease-in-out;
+  --animate-movementEmail: movementEmail .8s ease-in-out;
+
 
 
   @keyframes fade {
@@ -45,14 +47,26 @@
       opacity: 1;
     }
   }
-  @keyframes movement {
+
+  @keyframes movementEmail {
     0% {
       left: 0;
     }
 
     ,
     100% {
-      right: 1;
+      right: 0;
+    }
+  }
+
+  @keyframes movementPhone {
+    0% {
+      right: 0;
+    }
+
+    ,
+    100% {
+      left: 0;
     }
   }
 }
