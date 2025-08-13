@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { FaRegEyeSlash } from 'react-icons/fa6'
 import { IoEyeOutline } from 'react-icons/io5'
 import useOutsideClick from '../hook/useOutsideClick';
+import ButtonIcon from './ButtonIcon';
 
 function PasswordInput({ name, className, placeholder, label, formik }) {
     const [isShowPass, setIsShowPass] = useState(false);
@@ -25,14 +26,17 @@ function PasswordInput({ name, className, placeholder, label, formik }) {
                     onFocus={() => setIsFocus(true)}
                     className={`w-full !py-1 h-full outline-none ${className}  placeholder:text-secondary-400 placeholder:font-bold placeholder:text-sm ${formik.errors[name] && formik.touched[name] ? 'placeholder:!text-error' : ''}`}
                 />
-                <button onClick={() => setIsShowPass((prev) => !prev)}>
+                <ButtonIcon onClick={(e) => {
+                    setIsShowPass((prev) => !prev)
+                    e.preventDefault();
+                }}>
                     {
                         isShowPass ?
-                            <IoEyeOutline className='text-secondary-500 w-5 h-5 cursor-pointer' />
+                            <IoEyeOutline />
                             :
-                            <FaRegEyeSlash className='text-secondary-500 w-5 h-5 cursor-pointer' />
+                            <FaRegEyeSlash />
                     }
-                </button>
+                </ButtonIcon>
             </div>
             {formik.errors[name] && formik.touched[name] && <p className='text-error text-sm'>{formik.errors[name]}</p>}
         </div>

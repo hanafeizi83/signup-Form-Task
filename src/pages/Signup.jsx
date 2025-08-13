@@ -92,7 +92,7 @@ function Signup() {
                         />
                     </div>
                     <div className='col-span-12 gap-4'>
-                        <label htmlFor={name} className='label'>
+                        <label htmlFor='countryCode' className='label'>
                             Phone Number
                         </label>
                         <div className="grid grid-cols-12 gap-4">
@@ -139,7 +139,7 @@ function Signup() {
                     <Button className='col-span-12'>Sign Up</Button>
                     <p className='text-secondary-500 text-sm col-span-12'>* Restricted Regions: Fortuna Markets Limited does not provide services for the residents of certain countries, such as the USA, UAE, Turkey, Israel, North Korea.</p>
                     <p className='text-secondary-500 text-sm text-center space-x-2 col-span-12 mb-2'>
-                        Already have an account?
+                        <span>Already have an account?</span>
                         <Link to='/signin' className='text-secondary-800 font-bold hover:underline'>Sign in</Link>
                     </p>
                 </form>
@@ -153,7 +153,7 @@ function Signup() {
                 // src={'vidoe/blogger.png'}
                 className='lg:flex hidden'
             >
-                <source src={video} type="video/mp4"/>
+                <source src={video} type="video/mp4" />
             </video>
         </div>
     )

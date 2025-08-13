@@ -31,7 +31,9 @@
   --color-red-500: rgb(239, 68, 68);
   --color-red-300: rgb(252, 165, 165);
   --text-md: 1rem;
-  --animate-fade: fade 1s ease-in-out;
+  --animate-fade: fade .8s ease-in-out;
+  --animate-movement: fade .8s ease-in-out;
+
 
   @keyframes fade {
     0% {
@@ -43,11 +45,18 @@
       opacity: 1;
     }
   }
+  @keyframes movement {
+    0% {
+      left: 0;
+    }
+
+    ,
+    100% {
+      right: 1;
+    }
+  }
 }
 
-/* @utility container {
-  padding-inline: 1rem;
-} */
 
 * {
   font-family: sans-serif;
