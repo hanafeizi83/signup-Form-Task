@@ -1,12 +1,16 @@
 import React, { useState } from 'react'
 import SigninWithEmail from '../feature/auth/signin/SigninWithEmail';
 import SigninWithPhone from '../feature/auth/signin/SigninWithPhone';
-import video from '../../public/vidoe/gif.mp4'
+import videoDark from '../../public/vidoe/gif-dark.mp4'
+import videoLight from '../../public/vidoe/gif-light.mp4'
+import { useDarkMode } from '../context/DarkModeProvider';
+
 
 function Signin() {
     const [withPhone, setWithPhone] = useState(false);
+    const {isDarkMode}=useDarkMode();
     return (
-        <div className='grid lg:grid-cols-[1fr_1fr] grid-cols-[1fr] mx-auto max-w-md lg:max-w-screen-lg h-screen items-center justify-center'>
+        <div className='grid lg:grid-cols-[1fr_1fr] grid-cols-[1fr] mx-auto max-w-md lg:max-w-screen-lg h-[60vh] items-center justify-center'>
             <div className='container flex flex-col items-center justify-center'>
                 <div className='mb-4'>
                     <h1 className='font-bold text-secondary-900 text-4xl text-center'>Sign In</h1>
@@ -43,9 +47,9 @@ function Signin() {
                 preload="auto"
                 autoPlay
                 playsInline
-                className='lg:flex hidden h-screen'
+                className='lg:flex hidden h-[88vh] w-full'
             >
-                <source src={video} type="video/mp4" />
+                <source src={isDarkMode ? videoDark: videoLight} type="video/mp4" />
             </video>
         </div>
     )

@@ -9,7 +9,9 @@ import Button from '../ui/Button';
 import SelectCountry from '../ui/SelectCountry'
 import { Link } from 'react-router-dom';
 import Select from '../ui/Select';
-import video from '../../public/vidoe/gif.mp4'
+import videoDark from '../../public/vidoe/gif-dark.mp4'
+import videoLight from '../../public/vidoe/gif-light.mp4'
+import { useDarkMode } from '../context/DarkModeProvider';
 import useSignup from '../feature/auth/signup/useSignup';
 import Loading from '../ui/Loading';
 
@@ -49,11 +51,14 @@ const validationSchema = Yup.object({
 
 function Signup() {
     const { signup, isLoading } = useSignup();
+    const {isDarkMode}=useDarkMode();
     const formik = useFormik({
         initialValues,
         validationSchema,
         onSubmit: values => {
             signup(values)
+            console.log(values);
+            
         }
     });
 
@@ -92,7 +97,6 @@ function Signup() {
                             options={countries}
                             variant='name'
                             placeholder='Select ...'
-                            className=''
                         />
                     </div>
                     <div className='col-span-12 gap-4'>
@@ -122,6 +126,10 @@ function Signup() {
                         label='Jurisdiction'
                         containerClassName='col-span-12'
                     />
+                    {/* <SelectNew
+                        formik={formik}
+                        name='jurisdiction'
+                    /> */}
                     <PasswordInput
                         name='password'
                         label='Password'
@@ -142,7 +150,7 @@ function Signup() {
                     />
                     <Button className='col-span-12'>
                         {
-                            isLoading ? <Loading /> :'Sign Up'
+                            isLoading ? <Loading /> : 'Sign Up'
                         }
 
                     </Button>
@@ -161,7 +169,7 @@ function Signup() {
                 playsInline
                 className='lg:flex hidden'
             >
-                <source src={video} type="video/mp4" />
+                <source src={isDarkMode ? videoDark: videoLight} type="video/mp4" />
             </video>
         </div>
     )

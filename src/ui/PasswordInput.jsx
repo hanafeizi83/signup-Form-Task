@@ -15,16 +15,17 @@ function PasswordInput({ name, className, placeholder, label, formik }) {
             </label>
             <div className={`bg-secondary-100 px-4 !w-full
                  ${formik.errors[name] && formik.touched[name] ? `border-2 !border-error !bg-red-100 placeholder:text-error ${isFocus && '!bg-white'}` : ''} rounded-xl !h-12 outline-none flex items-center justify-between
-                 ${isFocus && 'bg-white border-2 border-primary-800'}`}
+                 ${isFocus && 'bg-secondary-0 border-2 border-primary-800'}`}
             >
                 <input
                     ref={ref}
                     type={isShowPass ? 'text' : 'password'}
                     name={name}
+                    id={name}
                     placeholder={placeholder}
                     {...formik.getFieldProps(name)}
                     onFocus={() => setIsFocus(true)}
-                    className={`w-full !py-1 h-full outline-none ${className}  placeholder:text-secondary-400 placeholder:font-bold placeholder:text-sm ${formik.errors[name] && formik.touched[name] ? 'placeholder:!text-error' : ''}`}
+                    className={`w-full text-secondary-800 !py-1 h-full outline-none ${className}  placeholder:text-secondary-400 placeholder:font-bold placeholder:text-sm ${formik.errors[name] && formik.touched[name] ? 'placeholder:!text-error' : ''}`}
                 />
                 <ButtonIcon onClick={(e) => {
                     setIsShowPass((prev) => !prev)
