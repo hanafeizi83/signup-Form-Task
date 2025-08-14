@@ -6,7 +6,7 @@ import useOutsideClick from '../hook/useOutsideClick'
 function SelectOption({ countries, variant, selectCountry, handleSelectCountry, onClose }) {
     const ref = useOutsideClick(onClose);
     return (
-        <div ref={ref} className='absolute w-full space-y-2 mt-2 p-2 border-2 border-secondary-200 shadow-md shadow-secondary-200  bg-secondary-0 rounded-xl max-h-[20rem] overflow-auto'>
+        <div ref={ref} className='absolute w-full z-50 space-y-2 mt-2 p-2 border-2 border-secondary-200 shadow-md shadow-secondary-200  bg-secondary-0 rounded-xl max-h-[20rem] overflow-auto'>
             {
                 countries.map(country => (
                     <button

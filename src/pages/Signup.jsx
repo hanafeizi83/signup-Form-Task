@@ -8,7 +8,6 @@ import CheckboxInput from '../ui/CheckboxInput';
 import Button from '../ui/Button';
 import SelectCountry from '../ui/SelectCountry'
 import { Link } from 'react-router-dom';
-import Select from '../ui/Select';
 import videoDark from '../../public/vidoe/gif-dark.mp4'
 import videoLight from '../../public/vidoe/gif-light.mp4'
 import { useDarkMode } from '../context/DarkModeProvider';
@@ -26,7 +25,6 @@ const initialValues = {
     phoneNumber: '',
     countryCode: '',
     countryName: '',
-    jurisdiction: ''
 }
 
 const validationSchema = Yup.object({
@@ -46,7 +44,6 @@ const validationSchema = Yup.object({
         .matches(/^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/, 'Invalid phone number format'),
     countryName: Yup.string().required('Please select your country'),
     countryCode: Yup.string().required(''),
-    jurisdiction: Yup.string().required('Please select jurisdiction')
 })
 
 function Signup() {
@@ -120,16 +117,6 @@ function Signup() {
                             />
                         </div>
                     </div>
-                    <Select
-                        formik={formik}
-                        name='jurisdiction'
-                        label='Jurisdiction'
-                        containerClassName='col-span-12'
-                    />
-                    {/* <SelectNew
-                        formik={formik}
-                        name='jurisdiction'
-                    /> */}
                     <PasswordInput
                         name='password'
                         label='Password'

@@ -14,7 +14,7 @@ function PasswordInput({ name, className, placeholder, label, formik }) {
                 {label}
             </label>
             <div className={`bg-secondary-100 px-4 !w-full
-                 ${formik.errors[name] && formik.touched[name] ? `border-2 !border-error !bg-red-100 placeholder:text-error ${isFocus && '!bg-white'}` : ''} rounded-xl !h-12 outline-none flex items-center justify-between
+                 ${formik.errors[name] && formik.touched[name] ? `border-2 !border-error !bg-red-100 placeholder:text-error ${isFocus && '!bg-secondary-0'}` : ''} rounded-xl !h-12 outline-none flex items-center justify-between
                  ${isFocus && 'bg-secondary-0 border-2 border-primary-800'}`}
             >
                 <input

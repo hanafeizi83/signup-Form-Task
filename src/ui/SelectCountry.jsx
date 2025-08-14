@@ -7,14 +7,13 @@ import useOutsideClick from '../hook/useOutsideClick';
 function SelectCountry({ name, options, formik, variant, placeholder, className }) {
     const [countries, setCountries] = useState(options)
     const [selectCountry, setSelectCountry] = useState(null)
-    const [open, setOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
     const [isFocus, setIsFocus] = useState(false)
     const ref = useOutsideClick(() => setIsFocus(false));
 
     useEffect(() => {
         if (formik.values[name]) {
             const newCountries = options.filter(country => country[variant].toString().toLowerCase().includes(formik.values[name].toString().toLowerCase()))
-
             setCountries(newCountries)
         } else {
             setCountries(options)
@@ -29,7 +28,7 @@ function SelectCountry({ name, options, formik, variant, placeholder, className 
     return (
         <div className={`w-full ${className} relative`}>
             <div
-                onClick={() => setOpen((prev) => !prev)}
+                onClick={() => setIsOpen((prev) => !prev)}
                 className={`bg-secondary-100 px-2 -z-10 !w-full rounded-xl !h-12 outline-none flex items-center justify-between gap-2
                     ${formik.errors[name] && formik.touched[name] ? `border-2 !border-error !bg-red-100 placeholder:text-error ${isFocus && '!bg-white'}` : ''} rounded-xl !h-12 outline-none flex items-center justify-between
                     ${isFocus && 'bg-secondary-0 border-2 border-primary-800'}
@@ -48,8 +47,8 @@ function SelectCountry({ name, options, formik, variant, placeholder, className 
                 <IoIosArrowDown className='text-secondary-500 text-lg w-8' />
             </div>
             {
-                open && <SelectOption
-                    onClose={() => setOpen(false)}
+                isOpen && <SelectOption
+                    onClose={() => setIsOpen(false)}
                     selectCountry={selectCountry}
                     handleSelectCountry={handleSelectCountry}
                     countries={countries}
