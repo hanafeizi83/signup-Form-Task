@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import SigninWithEmail from '../components/auth/SigninWithEmail';
-import SigninWithPhone from '../components/auth/SigninWithPhone';
+import SigninWithEmail from '../feature/auth/signin/SigninWithEmail';
+import SigninWithPhone from '../feature/auth/signin/SigninWithPhone';
 import video from '../../public/vidoe/gif.mp4'
 
 function Signin() {
     const [withPhone, setWithPhone] = useState(false);
     return (
-        <div className='grid lg:grid-cols-[1fr_30rem] grid-cols-[1fr] mx-auto max-w-md lg:max-w-screen-lg h-screen items-center justify-center'>
+        <div className='grid lg:grid-cols-[1fr_1fr] grid-cols-[1fr] mx-auto max-w-md lg:max-w-screen-lg h-screen items-center justify-center'>
             <div className='container flex flex-col items-center justify-center'>
                 <div className='mb-4'>
                     <h1 className='font-bold text-secondary-900 text-4xl text-center'>Sign In</h1>

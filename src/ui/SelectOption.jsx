@@ -10,8 +10,12 @@ function SelectOption({ countries, variant, selectCountry, handleSelectCountry, 
             {
                 countries.map(country => (
                     <button
-                        key={country.phone}
-                        onClick={() => handleSelectCountry(country)}
+                        key={country.code}
+                        onClick={(e) => {
+                            handleSelectCountry(country);
+                            e.preventDefault();
+                            onClose()
+                        }}
                         className={`btn option ${country.code == selectCountry?.code ? 'text-primary-900 bg-primary-100' : ''}`}>
                         <div className='flex items-center space-x-2'>
                             <Icon icon={`circle-flags:${country.code.toLowerCase()}`} className="text-blue-500 text-2xl" />

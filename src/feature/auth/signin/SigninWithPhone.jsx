@@ -1,12 +1,14 @@
 import React from 'react'
 import { useFormik } from 'formik';
-import Input from '../../ui/Input';
-import PasswordInput from '../../ui/PasswordInput';
-import { countries } from '../../data/countriesCode';
+import Input from '../../../ui/Input';
+import PasswordInput from '../../../ui/PasswordInput';
+import { countries } from '../../../data/countriesCode';
 import * as Yup from 'yup'
-import Button from '../../ui/Button';
+import Button from '../../../ui/Button';
 import { Link } from 'react-router-dom';
-import SelectCountry from '../../ui/SelectCountry';
+import SelectCountry from '../../../ui/SelectCountry';
+import usePhoneSignin from './usePhoneSignin';
+import Loading from '../../../ui/Loading';
 
 const initialValues = {
   phoneNumber: '',
@@ -19,16 +21,18 @@ const validationSchema = Yup.object({
     .required('Please enter your phone number')
     .matches(/^\d+$/, 'Phone number can only contain digits')
     .matches(/^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/, 'Invalid phone number format'),
-  countryName: Yup.string().required('Please select your country'),
   countryCode: Yup.string().required(''),
   password: Yup.string().min(8, 'Password must be at least 8 characters long').required('password is required'),
 })
 function SigninWithPhone() {
+  const { phoneSignin, isLoading } = usePhoneSignin();
   const formik = useFormik({
     initialValues,
     validationSchema,
     onSubmit: values => {
+      phoneSignin(values)
       console.log(values);
+
     }
   });
   return (
@@ -44,13 +48,13 @@ function SigninWithPhone() {
             options={countries}
             variant='phone'
             placeholder='+1'
-            className='col-span-3'
+            className='col-span-4'
           />
           <Input
             formik={formik}
             name='phoneNumber'
             placeholder='PhoneNumber'
-            containerClassName='col-span-9'
+            containerClassName='col-span-8'
           />
         </div>
       </div>
@@ -63,7 +67,11 @@ function SigninWithPhone() {
       <div className='col-span-12 flex justify-end'>
         <Link to='/forgot-password' className='text-primary-800 text-[.9rem] hover:underline'>Forgot password?</Link>
       </div>
-      <Button className='col-span-12'>Sign In with Phone</Button>
+      <Button
+        type='submit'
+        className='col-span-12'>
+        {isLoading ? <Loading /> : 'Sign In with Phone'}
+      </Button>
       <p className='text-secondary-500 text-[.9rem] text-center space-x-1 col-span-12 mb-2'>
         <span> Don't have an account yet?</span>
         <Link to='/signup' className='text-secondary-800 font-bold hover:underline'>Sign Up</Link>

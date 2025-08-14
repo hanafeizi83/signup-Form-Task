@@ -15,7 +15,6 @@ function Select({ name, label, formik, className, placeholder, containerClassNam
                 className={`textFeiled appearance-none ${formik.errors[name] && formik.touched[name] ? 'border-2 !border-error bg-red-100 placeholder:text-error focus:bg-white' : ''} ${className}`}
             >
                 <option
-                    
                     value="" selected disabled>select Jurisdiction</option>
                 {
                     JurisdictionItems.map(jurisdication => (

@@ -10,6 +10,8 @@ import SelectCountry from '../ui/SelectCountry'
 import { Link } from 'react-router-dom';
 import Select from '../ui/Select';
 import video from '../../public/vidoe/gif.mp4'
+import useSignup from '../feature/auth/signup/useSignup';
+import Loading from '../ui/Loading';
 
 
 const initialValues = {
@@ -46,13 +48,15 @@ const validationSchema = Yup.object({
 })
 
 function Signup() {
+    const { signup, isLoading } = useSignup();
     const formik = useFormik({
         initialValues,
         validationSchema,
         onSubmit: values => {
-            console.log(values);
+            signup(values)
         }
     });
+
     return (
         <div className='grid lg:grid-cols-[1fr_35rem] grid-cols-[1fr] mx-auto max-w-md lg:max-w-screen-xl'>
             <div className='container flex flex-col items-center justify-center'>
@@ -102,13 +106,13 @@ function Signup() {
                                 options={countries}
                                 variant='phone'
                                 placeholder='+1'
-                                className='col-span-3'
+                                className='col-span-5 lg:col-span-3'
                             />
                             <Input
                                 formik={formik}
                                 name='phoneNumber'
                                 placeholder='PhoneNumber'
-                                containerClassName='col-span-9'
+                                containerClassName='col-span-7 lg:col-span-9'
                             />
                         </div>
                     </div>
@@ -136,7 +140,12 @@ function Signup() {
                         label='I have read and agree to the T&Cs'
                         containerClassName='col-span-12'
                     />
-                    <Button className='col-span-12'>Sign Up</Button>
+                    <Button className='col-span-12'>
+                        {
+                            isLoading ? <Loading /> :'Sign Up'
+                        }
+
+                    </Button>
                     <p className='text-secondary-500 text-sm col-span-12'>* Restricted Regions: Fortuna Markets Limited does not provide services for the residents of certain countries, such as the USA, UAE, Turkey, Israel, North Korea.</p>
                     <p className='text-secondary-500 text-sm text-center space-x-2 col-span-12 mb-2'>
                         <span>Already have an account?</span>
@@ -150,7 +159,6 @@ function Signup() {
                 preload="auto"
                 autoPlay
                 playsInline
-                // src={'vidoe/blogger.png'}
                 className='lg:flex hidden'
             >
                 <source src={video} type="video/mp4" />

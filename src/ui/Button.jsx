@@ -10,7 +10,7 @@ function Button({ className, type = 'submit', children, variant = 'primary', onC
         <button
             onClick={onClick}
             type={type}
-            className={`btn ${btnTypes[variant]} ${className}`}
+            className={`btn flex items-center justify-center ${btnTypes[variant]} ${className}`}
             {...rest}
         >
             {children}

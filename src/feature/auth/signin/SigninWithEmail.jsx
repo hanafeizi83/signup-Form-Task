@@ -1,10 +1,12 @@
 import { useFormik } from 'formik';
 import React from 'react'
-import Input from '../../ui/Input';
-import PasswordInput from '../../ui/PasswordInput';
+import Input from '../../../ui/Input';
+import PasswordInput from '../../../ui/PasswordInput';
 import * as Yup from 'yup'
-import Button from '../../ui/Button';
+import Button from '../../../ui/Button';
 import { Link } from 'react-router-dom';
+import useEmailSignin from './useEmailSignin'
+import Loading from '../../../ui/Loading';
 
 const initialValues = {
     email: '',
@@ -17,11 +19,12 @@ const validationSchema = Yup.object({
 })
 
 function SigninWithEmail() {
+    const { isLoading, emailSignin } = useEmailSignin();
     const formik = useFormik({
         initialValues,
         validationSchema,
         onSubmit: values => {
-            console.log(values);
+            emailSignin(values)
         }
     });
     return (
@@ -42,7 +45,9 @@ function SigninWithEmail() {
             <div className='col-span-12 flex justify-end'>
                 <Link to='/forgot-password' className='text-primary-800 text-[.9rem] hover:underline'>Forgot password?</Link>
             </div>
-            <Button className='col-span-12'>Sign In with Email</Button>
+            <Button className='col-span-12'>
+                {isLoading ? <Loading /> : 'Sign In with Email'}
+            </Button>
             <p className='text-secondary-500 text-[.9rem] text-center space-x-1 col-span-12 mb-2'>
                 <span> Don't have an account yet?</span>
                 <Link to='/signup' className='text-secondary-800 font-bold hover:underline'>Sign Up</Link>
